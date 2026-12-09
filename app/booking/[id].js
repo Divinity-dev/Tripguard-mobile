@@ -6,7 +6,6 @@ import { useQuery } from "@tanstack/react-query";
 import { useSelector } from "react-redux";
 import * as WebBrowser from "expo-web-browser";
 import { CalendarDays, ShieldCheck } from "lucide-react-native";
-import FormField from "../../src/components/FormField";
 import PrimaryButton from "../../src/components/PrimaryButton";
 import { getAccommodationBySlug } from "../../src/services/accommodationService";
 import { checkAvailability, createBooking } from "../../src/services/bookingService";
@@ -14,7 +13,12 @@ import { initializeBookingPayment, verifyBookingPayment } from "../../src/servic
 import { colors } from "../../src/theme/colors";
 import { formatDate, formatNaira } from "../../src/lib/formatters";
 
-const toDateString = (date) => {\n  const year = date.getFullYear();\n  const month = String(date.getMonth() + 1).padStart(2, "0");\n  const day = String(date.getDate()).padStart(2, "0");\n  return `${year}-${month}-${day}`;\n};
+const toDateString = (date) => {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+};
 const addDays = (date, days) => {
   const next = new Date(date);
   next.setDate(next.getDate() + days);

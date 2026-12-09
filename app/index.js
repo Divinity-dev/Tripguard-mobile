@@ -1,4 +1,6 @@
+import { useEffect } from "react";
 import { View, Text, StyleSheet, Pressable, ScrollView } from "react-native";
+import { useSelector } from "react-redux";
 import { router } from "expo-router";
 import { ShieldCheck, MapPin, Heart, CalendarCheck } from "lucide-react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -89,6 +91,11 @@ export default function WelcomeScreen() {
         </View>
 
         <Text style={styles.footer}>© {new Date().getFullYear()} TripGuard</Text>
+        <View style={styles.footerLinks}>
+          <Pressable onPress={() => router.push("/about")}><Text style={styles.footerLink}>About</Text></Pressable>
+          <Pressable onPress={() => router.push("/contact")}><Text style={styles.footerLink}>Contact</Text></Pressable>
+          <Pressable onPress={() => router.push("/privacy")}><Text style={styles.footerLink}>Privacy</Text></Pressable>
+        </View>
       </ScrollView>
     </SafeAreaView>
   );
@@ -131,4 +138,6 @@ const styles = StyleSheet.create({
   highlightTitle: { color: colors.text, fontSize: 14, fontWeight: "700" },
   highlightDescription: { color: colors.muted, fontSize: 12, lineHeight: 18, marginTop: 4 },
   footer: { color: "#A9C4BB", textAlign: "center", fontSize: 11, marginTop: 24 },
+  footerLinks: { flexDirection: "row", justifyContent: "center", gap: 20, marginTop: 12 },
+  footerLink: { color: "#C4DAD3", fontSize: 10, fontWeight: "700" },
 });

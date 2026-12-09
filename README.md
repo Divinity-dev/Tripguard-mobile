@@ -1,14 +1,15 @@
 # TripGuard Mobile
 
-React Native application for the TripGuard travel and accommodation platform.
+The React Native companion app for the TripGuard accommodation and travel platform.
 
-The app is built with **Expo, Expo Router and JavaScript**. It will provide role-based experiences for travellers, accommodation owners and administrators while reusing the existing TripGuard API.
+Built with **Expo SDK 58, Expo Router and JavaScript**. The app targets three account roles: travellers, property owners and administrators.
 
 ## Requirements
 
-- Node.js 20.19+ (use the version required by the installed Expo SDK)
+- Node.js 22.13 or later
 - npm
-- Expo Go for early device testing; development builds will be used for production integrations
+- Android Studio / Android emulator or an iOS simulator (macOS required for local iOS builds)
+- Expo Go for early UI testing; use a development build for production native integrations
 
 ## Setup
 
@@ -16,30 +17,47 @@ The app is built with **Expo, Expo Router and JavaScript**. It will provide role
 npm install
 cp .env.example .env
 npx expo install --fix
+npx expo-doctor
 npm start
 ```
 
-Set `EXPO_PUBLIC_API_URL` to the base URL of the TripGuard backend, including `/api`.
+Set `EXPO_PUBLIC_API_URL` to the TripGuard backend base URL, including `/api`.
 
-Example:
+Set the two Cloudinary values if property owners should upload accommodation photos:
 
 ```env
 EXPO_PUBLIC_API_URL=https://your-tripguard-backend.example.com/api
+EXPO_PUBLIC_CLOUDINARY_CLOUD_NAME=your-cloud-name
+EXPO_PUBLIC_CLOUDINARY_UPLOAD_PRESET=your-unsigned-upload-preset
 ```
 
-Do not put Paystack secret keys, JWT secrets, Cloudinary secrets or other private credentials in Expo public environment variables. Values prefixed with `EXPO_PUBLIC_` are bundled into the client app.
+The Cloudinary preset must be an **unsigned upload preset** restricted to the required image formats and upload folder. Never put the Cloudinary API secret, Paystack secret key, JWT secret or any other private credential in an Expo public environment variable. Values prefixed with `EXPO_PUBLIC_` are bundled into the client app.
+
+## Implemented feature areas
+
+- **Foundation:** Expo Router, shared theme, Redux Toolkit, TanStack Query, Axios and SecureStore.
+- **Authentication:** traveller and owner registration, email verification prompts, native Bearer login, session restoration, password reset and logout.
+- **Discovery:** search, state/city/LGA, price, guest and accommodation-type filters, sorting, pagination, nearby search, saved stays, details and reviews.
+- **Booking and payments:** availability checks, date selection, optional trusted safety contact, booking creation, Paystack hosted checkout and server-side payment verification.
+- **Trip safety:** traveller check-in/check-out notifications to the trusted contact and administrator safety monitoring.
+- **Traveller:** bookings, booking details, cancellation, saved stays, reviews, notifications and profile/security.
+- **Property owner:** dashboard, property create/edit/delete, Cloudinary photo upload, GPS coordinates, unavailable-date management, booking management, guest reviews and Paystack settlement-account setup.
+- **Administrator:** dashboard, user management, accommodation and booking management, payments, reports, email campaigns, contact inbox, notifications, account email-verification overview and safety monitoring.
+- **Public pages:** about, contact and privacy.
+
+The app intentionally mirrors the current backend contract. For example, it does not claim to provide SOS dispatch, continuous background tracking, or identity-document/KYC approval because those services are not currently exposed by the backend API.
 
 ## Project conventions
 
 - JavaScript and ES modules; no TypeScript.
 - Axios is the single API client.
-- Access tokens are stored with Expo SecureStore, not AsyncStorage.
+- Mobile access tokens are stored with Expo SecureStore and sent using `Authorization: Bearer`.
+- The backend continues to support the web app's existing HTTP-only cookie sessions.
 - Redux Toolkit uses explicit thunk functions rather than `createAsyncThunk`.
 - TanStack Query handles server-state caching and refetching.
-- Mobile-specific authentication will be added to the backend while preserving the existing web cookie session.
-- Feature work is developed on feature branches and merged into `development`; `main` is reserved for stable releases.
+- Feature work is merged into `development`; `main` is reserved for stable releases.
 
-## Branch plan
+## Feature branches
 
 - `feature/app-foundation`
 - `feature/authentication`
@@ -47,6 +65,6 @@ Do not put Paystack secret keys, JWT secrets, Cloudinary secrets or other privat
 - `feature/safety-geolocation`
 - `feature/account-dashboards`
 
-## Product scope
+## Validation still required
 
-The mobile app is intended to cover the existing web journeys: public discovery and contact, account registration and verification, traveller bookings and saved stays, owner listings and booking operations, payments, profile and account management, notifications, and administrator workflows supported by the API.
+The source has been reviewed against the current backend routes, but it still needs a local dependency install, Expo Doctor, Android/iOS device testing, and live backend/Paystack sandbox testing. In particular, test the native cookie-independent Bearer login, image uploads, Nigeria date handling, and trusted-contact notification emails before a production release.
