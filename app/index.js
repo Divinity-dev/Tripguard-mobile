@@ -125,7 +125,7 @@ export default function WelcomeScreen() {
           )}
         </View>
 
-        <Footer />
+        <View style={styles.footerBleed}><Footer /></View>
       </ScrollView>
     </SafeAreaView>
   );
@@ -160,6 +160,7 @@ const styles = StyleSheet.create({
   highlightCopy: { flex: 1, paddingTop: 2 },
   highlightTitle: { color: colors.text, fontSize: 14, fontWeight: "700" },
   highlightDescription: { color: colors.muted, fontSize: 12, lineHeight: 18, marginTop: 4 },
+  footerBleed: { marginHorizontal: -24 },
   staysSection: { marginTop: 22, padding: 17, backgroundColor: "#214B44", borderRadius: 22, gap: 13 },
   staysHeadingRow: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8, marginBottom: 3 },
   staysHeadingCopy: { flex: 1 },
