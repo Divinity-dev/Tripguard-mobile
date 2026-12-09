@@ -91,7 +91,7 @@ export const getAdminBookings = async () => {
 };
 
 export const updateAdminBookingStatus = async (id, status) => {
-  const response = await API.patch(`/admin/bookings/${id}/status`, { status });
+  const response = await API.patch(`/admin/bookings/${id}/status`, { bookingStatus: status });
   return response.data.booking;
 };
 
@@ -110,16 +110,16 @@ export const sendAdminEmail = async (payload) => {
   return response.data;
 };
 export const getAdminContactMessages = async () => {
-  const response = await API.get("/admin/contact-messages");
+  const response = await API.get("/contact");
   return response.data.messages || [];
 };
 
 export const updateAdminContactMessage = async (id, payload) => {
-  const response = await API.patch(`/admin/contact-messages/${id}`, payload);
+  const response = await API.patch(`/contact/${id}`, payload);
   return response.data.contactMessage;
 };
 
 export const deleteAdminContactMessage = async (id) => {
-  const response = await API.delete(`/admin/contact-messages/${id}`);
+  const response = await API.delete(`/contact/${id}`);
   return response.data;
 };
