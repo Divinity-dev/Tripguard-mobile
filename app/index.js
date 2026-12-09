@@ -33,15 +33,6 @@ export default function WelcomeScreen() {
   return (
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.content}>
-        <View style={styles.brandRow}>
-          <View style={styles.logo}>
-            <ShieldCheck color={colors.primary} size={25} strokeWidth={2.5} />
-          </View>
-          <Text style={styles.brand}>
-            Trip<Text style={styles.brandAccent}>Guard</Text>
-          </Text>
-        </View>
-
         <View style={styles.hero}>
           <Text style={styles.eyebrow}>TRAVEL WITH CONFIDENCE</Text>
           <Text style={styles.heading}>Your next stay, with peace of mind.</Text>
@@ -104,13 +95,6 @@ export default function WelcomeScreen() {
 const styles = StyleSheet.create({
   safeArea: { flex: 1, backgroundColor: colors.primary },
   content: { flexGrow: 1, paddingHorizontal: 24, paddingTop: 18, paddingBottom: 28 },
-  brandRow: { flexDirection: "row", alignItems: "center", gap: 10 },
-  logo: {
-    width: 42, height: 42, borderRadius: 13, backgroundColor: colors.mint,
-    alignItems: "center", justifyContent: "center",
-  },
-  brand: { color: colors.white, fontSize: 22, fontWeight: "800", letterSpacing: -0.6 },
-  brandAccent: { color: colors.mint },
   hero: { paddingTop: 48, paddingBottom: 34 },
   eyebrow: { color: colors.mint, fontSize: 11, fontWeight: "800", letterSpacing: 2 },
   heading: { color: colors.white, fontSize: 37, lineHeight: 44, fontWeight: "800", marginTop: 14 },
