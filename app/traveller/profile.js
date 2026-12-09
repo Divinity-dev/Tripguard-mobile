@@ -57,7 +57,7 @@ export default function TravellerProfileScreen() {
     if (result.canceled) return;
     setImageUploading(true);
     try {
-      const url = await uploadPropertyImage(result.assets[0], "tripguard/profiles");
+      const url = await uploadPropertyImage(result.assets[0], "tripguard/profiles", process.env.EXPO_PUBLIC_CLOUDINARY_PROFILE_UPLOAD_PRESET);
       setProfileImage(url);
       setMessage("Profile photo uploaded. Save your profile to apply it.");
     } catch (uploadError) {
