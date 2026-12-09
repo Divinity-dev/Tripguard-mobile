@@ -2,8 +2,10 @@ import { useState } from "react";
 import { View, Text, ScrollView, StyleSheet, Pressable, ActivityIndicator, Alert } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { CalendarDays, MapPin, ShieldCheck, CreditCard } from "lucide-react-native";\nimport * as WebBrowser from "expo-web-browser";
-import { getBookingById, cancelBooking } from "../../../src/services/bookingService";\nimport { initializeBookingPayment, verifyBookingPayment } from "../../../src/services/paymentService";
+import { CalendarDays, MapPin, ShieldCheck, CreditCard } from "lucide-react-native";
+import * as WebBrowser from "expo-web-browser";
+import { getBookingById, cancelBooking } from "../../../src/services/bookingService";
+import { initializeBookingPayment, verifyBookingPayment } from "../../../src/services/paymentService";
 import { colors } from "../../../src/theme/colors";
 import { formatDate, formatNaira } from "../../../src/lib/formatters";
 import PrimaryButton from "../../../src/components/PrimaryButton";
@@ -11,7 +13,9 @@ import PrimaryButton from "../../../src/components/PrimaryButton";
 export default function TravellerBookingDetails() {
   const { id } = useLocalSearchParams();
   const queryClient = useQueryClient();
-  const [error, setError] = useState("");\n  const [paymentLoading, setPaymentLoading] = useState(false);\n  const [paymentMessage, setPaymentMessage] = useState("");
+  const [error, setError] = useState("");
+  const [paymentLoading, setPaymentLoading] = useState(false);
+  const [paymentMessage, setPaymentMessage] = useState("");
   const query = useQuery({ queryKey: ["booking", id], queryFn: () => getBookingById(id), enabled: Boolean(id) });
   const booking = query.data;
 
@@ -24,7 +28,31 @@ export default function TravellerBookingDetails() {
     onError: (requestError) => setError(requestError.response?.data?.message || "Unable to cancel booking."),
   });
 
-  const handlePayment = async () => {\n    setPaymentLoading(true);\n    setError("");\n    setPaymentMessage("");\n    try {\n      const payment = await initializeBookingPayment(id);\n      const reference = payment.reference || payment.paystackReference;\n      if (!payment.authorizationUrl || !reference) throw new Error("Paystack did not return a valid checkout session.");\n      await WebBrowser.openBrowserAsync(payment.authorizationUrl);\n      const verified = await verifyBookingPayment(reference);\n      if (verified?.status === "successful") {\n        setPaymentMessage("Payment confirmed successfully.");\n        queryClient.invalidateQueries({ queryKey: ["booking", id] });\n        queryClient.invalidateQueries({ queryKey: ["my-bookings"] });\n      } else {\n        setPaymentMessage("Payment has not been confirmed yet. You can try again.");\n      }\n    } catch (paymentError) {\n      setError(paymentError.response?.data?.message || paymentError.message || "Unable to verify payment.");\n    } finally {\n      setPaymentLoading(false);\n    }\n  };\n\n  const handleCancel = () => Alert.alert("Cancel this booking?", "This action will cancel your reservation. Any refund is subject to the platform's applicable payment process.", [
+  const handlePayment = async () => {
+    setPaymentLoading(true);
+    setError("");
+    setPaymentMessage("");
+    try {
+      const payment = await initializeBookingPayment(id);
+      const reference = payment.reference || payment.paystackReference;
+      if (!payment.authorizationUrl || !reference) throw new Error("Paystack did not return a valid checkout session.");
+      await WebBrowser.openBrowserAsync(payment.authorizationUrl);
+      const verified = await verifyBookingPayment(reference);
+      if (verified?.status === "successful") {
+        setPaymentMessage("Payment confirmed successfully.");
+        queryClient.invalidateQueries({ queryKey: ["booking", id] });
+        queryClient.invalidateQueries({ queryKey: ["my-bookings"] });
+      } else {
+        setPaymentMessage("Payment has not been confirmed yet. You can try again.");
+      }
+    } catch (paymentError) {
+      setError(paymentError.response?.data?.message || paymentError.message || "Unable to verify payment.");
+    } finally {
+      setPaymentLoading(false);
+    }
+  };
+
+  const handleCancel = () => Alert.alert("Cancel this booking?", "This action will cancel your reservation. Any refund is subject to the platform's applicable payment process.", [
     { text: "Keep booking", style: "cancel" },
     { text: "Cancel booking", style: "destructive", onPress: () => cancelMutation.mutate() },
   ]);
