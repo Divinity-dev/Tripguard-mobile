@@ -50,7 +50,7 @@ export default function AdminDashboard() {
         <DashboardTile title="Contact inbox" description="Respond to traveller and owner enquiries" icon={MessageSquare} count={stats.unreadContactMessages || 0} onPress={() => router.push("/admin/contact-messages")} />
         <DashboardTile title="Email campaigns" description="Send platform updates to owners and travellers" icon={Mail} onPress={() => router.push("/admin/email-campaigns")} />
         <DashboardTile title="Notifications" description="Platform alerts and activity" icon={Bell} count={notificationsQuery.data?.unreadCount || 0} onPress={() => router.push("/admin/notifications")} />
-        <DashboardTile title="Profile and security" description="Update your administrator account" icon={UserRound} onPress={() => router.push("/traveller/profile")} />
+        <DashboardTile title="Profile and security" description="Update your administrator account" icon={UserRound} onPress={() => router.push("/admin/profile")} />
       </View>
 
       <View style={styles.sectionHeader}><Text style={styles.sectionTitle}>Recent activity</Text></View>
