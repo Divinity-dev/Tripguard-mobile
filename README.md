@@ -26,7 +26,7 @@ Set `EXPO_PUBLIC_API_URL` to the TripGuard backend base URL, including `/api`.
 Set the two Cloudinary values if property owners should upload accommodation photos:
 
 ```env
-EXPO_PUBLIC_API_URL=https://your-tripguard-backend.example.com/api
+EXPO_PUBLIC_API_URL=https://tripguard-backend.vercel.app/api
 EXPO_PUBLIC_CLOUDINARY_CLOUD_NAME=your-cloud-name
 EXPO_PUBLIC_CLOUDINARY_UPLOAD_PRESET=your-unsigned-upload-preset
 ```
