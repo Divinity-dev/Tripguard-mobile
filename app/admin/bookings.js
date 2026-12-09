@@ -53,6 +53,7 @@ export default function AdminBookingsScreen() {
                 {booking.bookingStatus === "confirmed" ? <Pressable style={styles.complete} onPress={() => changeStatus(booking, "completed")}><Text style={styles.completeText}>Mark completed</Text></Pressable> : null}
               </View>
             ) : null}
+            <Pressable onPress={() => router.push({ pathname: "/admin/bookings/[id]", params: { id: booking._id } })}><Text style={styles.detailsText}>View booking details</Text></Pressable>
             <Text style={styles.helper}>Check-in and check-out are traveller actions and cannot be changed by an administrator.</Text>
           </View>
         ))}
@@ -94,5 +95,5 @@ const styles = StyleSheet.create({
   cancelText: { color: colors.danger, fontSize: 10, fontWeight: "800" },
   complete: { backgroundColor: colors.mintSoft, borderRadius: 9, paddingHorizontal: 11, paddingVertical: 8 },
   completeText: { color: colors.primary, fontSize: 10, fontWeight: "800" },
-  helper: { color: colors.muted, fontSize: 9, lineHeight: 14 },
+  detailsText: { color: "#277765", fontSize: 10, fontWeight: "800" },\n  helper: { color: colors.muted, fontSize: 9, lineHeight: 14 },
 });
