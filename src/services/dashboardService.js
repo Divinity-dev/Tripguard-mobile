@@ -109,3 +109,17 @@ export const sendAdminEmail = async (payload) => {
   const response = await API.post("/admin/emails/send", payload);
   return response.data;
 };
+export const getAdminContactMessages = async () => {
+  const response = await API.get("/admin/contact-messages");
+  return response.data.messages || [];
+};
+
+export const updateAdminContactMessage = async (id, payload) => {
+  const response = await API.patch(`/admin/contact-messages/${id}`, payload);
+  return response.data.contactMessage;
+};
+
+export const deleteAdminContactMessage = async (id) => {
+  const response = await API.delete(`/admin/contact-messages/${id}`);
+  return response.data;
+};
