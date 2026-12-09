@@ -2,7 +2,7 @@ import { View, Text, ScrollView, Pressable, StyleSheet, ActivityIndicator } from
 import { router } from "expo-router";
 import { useSelector } from "react-redux";
 import { useQuery } from "@tanstack/react-query";
-import { Users, Building2, CalendarDays, CreditCard, ChartNoAxesCombined, ShieldCheck, Bell, Mail, MessageSquare, UserRound } from "lucide-react-native";
+import { Users, Building2, CalendarDays, CreditCard, ChartNoAxesCombined, ShieldCheck, Bell, Mail, MessageSquare, UserRound, FileCheck2 } from "lucide-react-native";
 import { getAdminDashboard } from "../../src/services/dashboardService";
 import { getAdminNotifications } from "../../src/services/notificationService";
 import StatCard from "../../src/components/StatCard";
@@ -44,9 +44,11 @@ export default function AdminDashboard() {
         <DashboardTile title="Payments" description="Review Paystack transactions" icon={CreditCard} count={stats.successfulPayments || 0} onPress={() => router.push("/admin/payments")} />
         <DashboardTile title="Reports and analytics" description="Revenue, bookings, users and safety trends" icon={ChartNoAxesCombined} onPress={() => router.push("/admin/reports")} />
         <DashboardTile title="Safety monitoring" description="Traveller check-in and trusted-contact notifications" icon={ShieldCheck} onPress={() => router.push("/admin/safety")} />
+        <DashboardTile title="Verifications" description="Monitor email-verification status" icon={FileCheck2} onPress={() => router.push("/admin/verifications")} />
         <DashboardTile title="Contact inbox" description="Respond to traveller and owner enquiries" icon={MessageSquare} count={stats.unreadContactMessages || 0} onPress={() => router.push("/admin/contact-messages")} />
         <DashboardTile title="Email campaigns" description="Send platform updates to owners and travellers" icon={Mail} onPress={() => router.push("/admin/email-campaigns")} />
         <DashboardTile title="Notifications" description="Platform alerts and activity" icon={Bell} count={notificationsQuery.data?.unreadCount || 0} onPress={() => router.push("/admin/notifications")} />
+        <DashboardTile title="Profile and security" description="Update your administrator account" icon={UserRound} onPress={() => router.push("/traveller/profile")} />
       </View>
 
       <View style={styles.sectionHeader}><Text style={styles.sectionTitle}>Recent activity</Text></View>
