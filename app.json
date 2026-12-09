@@ -1,0 +1,40 @@
+{
+  "expo": {
+    "name": "TripGuard",
+    "slug": "tripguard",
+    "scheme": "tripguard",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "plugins": [
+      "expo-router",
+      [
+        "expo-secure-store",
+        {
+          "faceIDPermission": "Allow TripGuard to protect your sign-in session."
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "TripGuard uses your location to find nearby stays and support travel safety features."
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": false
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.divinitydev.tripguard"
+    },
+    "android": {
+      "package": "com.divinitydev.tripguard",
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION"
+      ]
+    }
+  }
+}
