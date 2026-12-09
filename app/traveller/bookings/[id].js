@@ -2,8 +2,8 @@ import { useState } from "react";
 import { View, Text, ScrollView, StyleSheet, Pressable, ActivityIndicator, Alert } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { CalendarDays, MapPin, ShieldCheck, CreditCard } from "lucide-react-native";
-import { getBookingById, cancelBooking } from "../../../src/services/bookingService";
+import { CalendarDays, MapPin, ShieldCheck, CreditCard } from "lucide-react-native";\nimport * as WebBrowser from "expo-web-browser";
+import { getBookingById, cancelBooking } from "../../../src/services/bookingService";\nimport { initializeBookingPayment, verifyBookingPayment } from "../../../src/services/paymentService";
 import { colors } from "../../../src/theme/colors";
 import { formatDate, formatNaira } from "../../../src/lib/formatters";
 import PrimaryButton from "../../../src/components/PrimaryButton";
@@ -11,7 +11,7 @@ import PrimaryButton from "../../../src/components/PrimaryButton";
 export default function TravellerBookingDetails() {
   const { id } = useLocalSearchParams();
   const queryClient = useQueryClient();
-  const [error, setError] = useState("");
+  const [error, setError] = useState("");\n  const [paymentLoading, setPaymentLoading] = useState(false);\n  const [paymentMessage, setPaymentMessage] = useState("");
   const query = useQuery({ queryKey: ["booking", id], queryFn: () => getBookingById(id), enabled: Boolean(id) });
   const booking = query.data;
 
@@ -24,7 +24,7 @@ export default function TravellerBookingDetails() {
     onError: (requestError) => setError(requestError.response?.data?.message || "Unable to cancel booking."),
   });
 
-  const handleCancel = () => Alert.alert("Cancel this booking?", "This action will cancel your reservation. Any refund is subject to the platform's applicable payment process.", [
+  const handlePayment = async () => {\n    setPaymentLoading(true);\n    setError("");\n    setPaymentMessage("");\n    try {\n      const payment = await initializeBookingPayment(id);\n      const reference = payment.reference || payment.paystackReference;\n      if (!payment.authorizationUrl || !reference) throw new Error("Paystack did not return a valid checkout session.");\n      await WebBrowser.openBrowserAsync(payment.authorizationUrl);\n      const verified = await verifyBookingPayment(reference);\n      if (verified?.status === "successful") {\n        setPaymentMessage("Payment confirmed successfully.");\n        queryClient.invalidateQueries({ queryKey: ["booking", id] });\n        queryClient.invalidateQueries({ queryKey: ["my-bookings"] });\n      } else {\n        setPaymentMessage("Payment has not been confirmed yet. You can try again.");\n      }\n    } catch (paymentError) {\n      setError(paymentError.response?.data?.message || paymentError.message || "Unable to verify payment.");\n    } finally {\n      setPaymentLoading(false);\n    }\n  };\n\n  const handleCancel = () => Alert.alert("Cancel this booking?", "This action will cancel your reservation. Any refund is subject to the platform's applicable payment process.", [
     { text: "Keep booking", style: "cancel" },
     { text: "Cancel booking", style: "destructive", onPress: () => cancelMutation.mutate() },
   ]);
@@ -64,7 +64,7 @@ export default function TravellerBookingDetails() {
         <View style={styles.card}>
           <Text style={styles.sectionTitle}>Payment</Text>
           <Text style={styles.helper}>Your booking is not confirmed until payment has been verified.</Text>
-          <Pressable style={styles.action} onPress={() => router.push({ pathname: "/booking/[id]", params: { id: property._id, slug: property.slug } })}><CreditCard size={18} color={colors.primary} /><Text style={styles.actionText}>Continue to payment</Text></Pressable>
+          <Pressable style={styles.action} onPress={handlePayment} disabled={paymentLoading}><CreditCard size={18} color={colors.primary} /><Text style={styles.actionText}>{paymentLoading ? "Opening checkout..." : "Continue to payment"}</Text></Pressable>\n          {paymentMessage ? <Text style={styles.helper}>{paymentMessage}</Text> : null}
         </View>
       ) : null}
 
