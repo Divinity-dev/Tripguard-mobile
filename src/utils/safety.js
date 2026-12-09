@@ -4,7 +4,7 @@ export const getSafetyStatus = (booking) => {
   const hasContact = Boolean(contact.email || contact.phone);
 
   if (!hasContact) return "attention";
-  if (booking?.bookingStatus === "completed" && notifications.checkOutNotificationSent) return "completed";
+  if (["completed", "checked-out"].includes(booking?.bookingStatus) && notifications.checkOutNotificationSent) return "completed";
   if (booking?.bookingStatus === "checked-in" && !notifications.checkInNotificationSent) return "issue";
   if (booking?.bookingStatus === "checked-out" && !notifications.checkOutNotificationSent) return "issue";
   if (booking?.bookingStatus === "checked-in" && notifications.checkInNotificationSent) return "active";
