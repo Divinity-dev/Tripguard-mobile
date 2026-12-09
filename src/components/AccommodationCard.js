@@ -6,29 +6,45 @@ import { formatNaira } from "../lib/formatters";
 export default function AccommodationCard({ accommodation, saved = false, onSave, onPress, showSaveButton = true }) {
   const firstImage = accommodation.images?.[0];
   const image = (typeof firstImage === "string" ? firstImage : firstImage?.url) || accommodation.image;
-  const location = [
-    accommodation.location?.city,
-    accommodation.location?.state,
-  ].filter(Boolean).join(", ");
+  const location = [accommodation.location?.city, accommodation.location?.state].filter(Boolean).join(", ");
 
   return (
-    <Pressable accessibilityRole="button" onPress={onPress} style={styles.card}>
+    <View style={styles.card}>
       <View style={styles.imageWrap}>
-        {image ? (
-          <Image source={{ uri: image }} style={styles.image} resizeMode="cover" />
-        ) : (
-          <View style={[styles.image, styles.imagePlaceholder]}>
-            <Text style={styles.placeholderText}>TripGuard stay</Text>
+        <Pressable accessibilityRole="button" accessibilityLabel={`View ${accommodation.name}`} onPress={onPress} style={styles.cardPressable}>
+          {image ? (
+            <Image source={{ uri: image }} style={styles.image} resizeMode="cover" />
+          ) : (
+            <View style={[styles.image, styles.imagePlaceholder]}>
+              <Text style={styles.placeholderText}>TripGuard stay</Text>
+            </View>
+          )}
+          <View style={styles.details}>
+            <View style={styles.titleRow}>
+              <Text numberOfLines={1} style={styles.name}>{accommodation.name}</Text>
+              <View style={styles.rating}>
+                <Star size={13} color="#D49A20" fill="#D49A20" />
+                <Text style={styles.ratingText}>{Number(accommodation.averageRating || 0).toFixed(1)}</Text>
+              </View>
+            </View>
+            <View style={styles.location}>
+              <MapPin size={13} color={colors.muted} />
+              <Text numberOfLines={1} style={styles.locationText}>{location || "Location unavailable"}</Text>
+            </View>
+            <View style={styles.footer}>
+              <Text style={styles.price}>{formatNaira(accommodation.pricePerNight)} <Text style={styles.perNight}>/ night</Text></Text>
+              <View style={styles.guests}>
+                <Users size={13} color={colors.muted} />
+                <Text style={styles.guestsText}>{accommodation.maxGuests || "—"} guests</Text>
+              </View>
+            </View>
           </View>
-        )}
+        </Pressable>
         {showSaveButton ? (
           <Pressable
             accessibilityRole="button"
             accessibilityLabel={saved ? "Remove from saved stays" : "Save this stay"}
-            onPress={(event) => {
-              event.stopPropagation?.();
-              onSave?.();
-            }}
+            onPress={onSave}
             style={styles.heart}
             hitSlop={8}
           >
@@ -36,34 +52,15 @@ export default function AccommodationCard({ accommodation, saved = false, onSave
           </Pressable>
         ) : null}
       </View>
-      <View style={styles.details}>
-        <View style={styles.titleRow}>
-          <Text numberOfLines={1} style={styles.name}>{accommodation.name}</Text>
-          <View style={styles.rating}>
-            <Star size={13} color="#D49A20" fill="#D49A20" />
-            <Text style={styles.ratingText}>{Number(accommodation.averageRating || 0).toFixed(1)}</Text>
-          </View>
-        </View>
-        <View style={styles.location}>
-          <MapPin size={13} color={colors.muted} />
-          <Text numberOfLines={1} style={styles.locationText}>{location || "Location unavailable"}</Text>
-        </View>
-        <View style={styles.footer}>
-          <Text style={styles.price}>{formatNaira(accommodation.pricePerNight)} <Text style={styles.perNight}>/ night</Text></Text>
-          <View style={styles.guests}>
-            <Users size={13} color={colors.muted} />
-            <Text style={styles.guestsText}>{accommodation.maxGuests || "—"} guests</Text>
-          </View>
-        </View>
-      </View>
-    </Pressable>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   card: { backgroundColor: colors.white, borderRadius: 18, borderWidth: 1, borderColor: colors.border, overflow: "hidden", marginBottom: 16 },
-  imageWrap: { height: 190, backgroundColor: "#E8ECE9" },
-  image: { width: "100%", height: "100%" },
+  imageWrap: { backgroundColor: "#E8ECE9" },
+  cardPressable: { width: "100%" },
+  image: { width: "100%", height: 190 },
   imagePlaceholder: { alignItems: "center", justifyContent: "center" },
   placeholderText: { color: colors.muted, fontWeight: "700" },
   heart: { position: "absolute", right: 13, top: 13, width: 38, height: 38, borderRadius: 19, backgroundColor: colors.white, alignItems: "center", justifyContent: "center" },
