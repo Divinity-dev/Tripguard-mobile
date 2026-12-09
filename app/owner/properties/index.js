@@ -1,15 +1,15 @@
 import { View, Text, ScrollView, Pressable, StyleSheet, ActivityIndicator, Alert, Image } from "react-native";
 import { router } from "expo-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Plus, MapPin, Pencil, Trash2 } from "lucide-react-native";
-import { getOwnerProperties, deleteOwnerProperty } from "../../../src/services/dashboardService";
+import { Plus, MapPin, Pencil, Trash2, CalendarDays } from "lucide-react-native";
+import { getOwnerProperties, deleteOwnerProperty, updateOwnerProperty } from "../../../src/services/dashboardService";
 import { colors } from "../../../src/theme/colors";
 import { formatNaira } from "../../../src/lib/formatters";
 
 export default function OwnerPropertiesScreen() {
   const client = useQueryClient();
   const query = useQuery({ queryKey: ["owner-properties"], queryFn: getOwnerProperties });
-  const mutation = useMutation({
+  const availabilityMutation = useMutation({\n    mutationFn: ({ id, isAvailable }) => updateOwnerProperty(id, { isAvailable }),\n    onSuccess: () => { client.invalidateQueries({ queryKey: ["owner-properties"] }); client.invalidateQueries({ queryKey: ["owner-dashboard"] }); },\n    onError: (error) => Alert.alert("Unable to update availability", error.response?.data?.message || "Please try again."),\n  });\n  const mutation = useMutation({
     mutationFn: deleteOwnerProperty,
     onSuccess: () => {
       client.invalidateQueries({ queryKey: ["owner-properties"] });
@@ -42,7 +42,7 @@ export default function OwnerPropertiesScreen() {
               <View style={styles.location}><MapPin size={13} color={colors.muted} /><Text style={styles.locationText}>{[property.location?.city, property.location?.state].filter(Boolean).join(", ")}</Text></View>
               <Text style={styles.price}>{formatNaira(property.pricePerNight)} <Text style={styles.perNight}>/ night</Text></Text>
               <View style={styles.actions}>
-                <Pressable style={styles.edit} onPress={() => router.push({ pathname: "/owner/properties/[id]", params: { id: property._id } })}><Pencil size={14} color={colors.primary} /><Text style={styles.editText}>Edit listing</Text></Pressable>
+                <Pressable style={styles.edit} onPress={() => router.push({ pathname: "/owner/properties/[id]", params: { id: property._id } })}><Pencil size={14} color={colors.primary} /><Text style={styles.editText}>Edit</Text></Pressable>\n                <Pressable style={styles.edit} onPress={() => router.push({ pathname: "/owner/properties/[id]/availability", params: { id: property._id } })}><CalendarDays size={14} color={colors.primary} /><Text style={styles.editText}>Block dates</Text></Pressable>\n                <Pressable style={styles.edit} onPress={() => availabilityMutation.mutate({ id: property._id, isAvailable: !property.isAvailable })}><Text style={styles.editText}>{property.isAvailable ? "Pause listing" : "Activate listing"}</Text></Pressable>
                 <Pressable style={styles.delete} onPress={() => confirmDelete(property)}><Trash2 size={14} color={colors.danger} /><Text style={styles.deleteText}>Delete</Text></Pressable>
               </View>
             </View>
