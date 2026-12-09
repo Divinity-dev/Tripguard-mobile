@@ -23,7 +23,7 @@ export default function OwnerDashboard() {
       <View style={styles.header}>
         <View style={styles.headerTop}>
           <View><Text style={styles.eyebrow}>PROPERTY OWNER</Text><Text style={styles.greeting}>Welcome, {user?.firstName || "host"}</Text></View>
-          <Pressable style={styles.avatar} onPress={() => router.push("/traveller/profile")}><UserRound size={20} color={colors.primary} /></Pressable>
+          <Pressable style={styles.avatar} onPress={() => router.push("/owner/profile")}><UserRound size={20} color={colors.primary} /></Pressable>
         </View>
         <Text style={styles.subtitle}>Manage your listings, guest bookings and earnings.</Text>
         <Pressable style={styles.addButton} onPress={() => router.push("/owner/properties/new")}><PlusCircle size={18} color={colors.primary} /><Text style={styles.addText}>Add a property</Text></Pressable>
@@ -48,7 +48,7 @@ export default function OwnerDashboard() {
         <DashboardTile title="Payment account" description="Connect your Nigerian bank settlement account" icon={Banknote} onPress={() => router.push("/owner/account")} />
         <DashboardTile title="Guest reviews" description="See ratings and traveller feedback" icon={Star} onPress={() => router.push("/owner/reviews")} />
         <DashboardTile title="Notifications" description="Booking and payment updates" icon={Bell} count={notificationsQuery.data?.unreadCount || 0} onPress={() => router.push("/owner/notifications")} />
-        <DashboardTile title="Profile and security" description="Update your account details" icon={UserRound} onPress={() => router.push("/traveller/profile")} />
+        <DashboardTile title="Profile and security" description="Update your account details" icon={UserRound} onPress={() => router.push("/owner/profile")} />
       </View>
 
       <View style={styles.sectionHeader}><Text style={styles.sectionTitle}>Recent bookings</Text><Pressable onPress={() => router.push("/owner/bookings")}><Text style={styles.viewAll}>View all</Text></Pressable></View>
