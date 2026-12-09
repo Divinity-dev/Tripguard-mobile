@@ -14,7 +14,7 @@ import { initializeBookingPayment, verifyBookingPayment } from "../../src/servic
 import { colors } from "../../src/theme/colors";
 import { formatDate, formatNaira } from "../../src/lib/formatters";
 
-const toDateString = (date) => date.toISOString().slice(0, 10);
+const toDateString = (date) => {\n  const year = date.getFullYear();\n  const month = String(date.getMonth() + 1).padStart(2, "0");\n  const day = String(date.getDate()).padStart(2, "0");\n  return `${year}-${month}-${day}`;\n};
 const addDays = (date, days) => {
   const next = new Date(date);
   next.setDate(next.getDate() + days);
