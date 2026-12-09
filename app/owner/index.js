@@ -1,4 +1,3 @@
-import { useMemo } from "react";
 import { View, Text, ScrollView, Pressable, StyleSheet, ActivityIndicator } from "react-native";
 import { router } from "expo-router";
 import { useSelector } from "react-redux";
