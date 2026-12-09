@@ -8,7 +8,7 @@ import { colors } from "../../../src/theme/colors";
 import PrimaryButton from "../../../src/components/PrimaryButton";
 
 export default function NewReviewScreen() {
-  const { accommodation, bookingId, name } = useLocalSearchParams();
+  const { accommodation, name } = useLocalSearchParams();
   const client = useQueryClient();
   const [rating, setRating] = useState(5);
   const [comment, setComment] = useState("");
@@ -27,7 +27,7 @@ export default function NewReviewScreen() {
       Alert.alert("Add a comment", "Please write a short review before submitting.");
       return;
     }
-    mutation.mutate({ accommodationId: accommodation, bookingId, rating, comment: comment.trim() });
+    mutation.mutate({ accommodation, rating, comment: comment.trim() });
   };
 
   return (
