@@ -24,3 +24,18 @@ export const cancelBooking = async (bookingId, cancellationReason = "Cancelled b
   const response = await API.put(`/bookings/${bookingId}/cancel`, { cancellationReason });
   return response.data;
 };
+
+export const checkInBooking = async (bookingId, safetyEmail) => {
+  const response = await API.put(`/bookings/${bookingId}/check-in`, { safetyEmail });
+  return response.data.booking;
+};
+
+export const checkOutBooking = async (bookingId) => {
+  const response = await API.put(`/bookings/${bookingId}/check-out`);
+  return response.data.booking;
+};
+
+export const getAdminBookings = async () => {
+  const response = await API.get("/admin/bookings");
+  return response.data.bookings || [];
+};
