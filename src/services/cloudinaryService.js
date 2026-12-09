@@ -1,4 +1,4 @@
-export const uploadPropertyImage = async (asset) => {
+export const uploadPropertyImage = async (asset, folder = "tripguard/accommodations") => {
   const cloudName = process.env.EXPO_PUBLIC_CLOUDINARY_CLOUD_NAME;
   const uploadPreset = process.env.EXPO_PUBLIC_CLOUDINARY_UPLOAD_PRESET;
 
@@ -13,7 +13,7 @@ export const uploadPropertyImage = async (asset) => {
     type: asset.mimeType || "image/jpeg",
   });
   body.append("upload_preset", uploadPreset);
-  body.append("folder", "tripguard/accommodations");
+  body.append("folder", folder);
 
   const response = await fetch(`https://api.cloudinary.com/v1_1/${cloudName}/image/upload`, {
     method: "POST",
