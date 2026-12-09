@@ -206,7 +206,7 @@ const styles = StyleSheet.create({
   menuContent: { paddingHorizontal: 14, paddingTop: 15, paddingBottom: 16 },
   menuItem: { minHeight: 48, borderRadius: 12, paddingHorizontal: 12, flexDirection: "row", alignItems: "center", gap: 13 },
   menuItemPressed: { backgroundColor: colors.mintSoft },
-  menuLabel: { color: colors.text, fontSize: 13, fontWeight: "650" },
+  menuLabel: { color: colors.text, fontSize: 13, fontWeight: "600" },
   footer: { borderTopWidth: 1, borderTopColor: colors.border, paddingHorizontal: 18, paddingTop: 14 },
   authActions: { gap: 9 },
   loginButton: { minHeight: 44, borderRadius: 12, borderWidth: 1, borderColor: colors.border, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8 },
