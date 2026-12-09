@@ -36,6 +36,7 @@ export default function AdminAccommodationsScreen() {
               <View style={styles.meta}><MapPin size={13} color={colors.muted} /><Text style={styles.metaText}>{[item.location?.city, item.location?.state].filter(Boolean).join(", ")}</Text></View>
               <Text style={styles.owner}>Owner: {item.owner?.firstName || ""} {item.owner?.lastName || ""} · {item.owner?.email || "Unknown"}</Text>
               <Text style={styles.price}>{formatNaira(item.pricePerNight)} / night</Text>
+              <Pressable style={styles.details} onPress={() => router.push({ pathname: "/admin/accommodations/[id]", params: { id: item._id } })}><Text style={styles.detailsText}>View details</Text></Pressable>
               <Pressable style={styles.delete} onPress={() => confirmDelete(item)}><Trash2 size={14} color={colors.danger} /><Text style={styles.deleteText}>Delete listing</Text></Pressable>
             </View>
           </View>
@@ -65,6 +66,6 @@ const styles = StyleSheet.create({
   metaText: { color: colors.muted, fontSize: 10 },
   owner: { color: colors.muted, fontSize: 10 },
   price: { color: colors.primary, fontSize: 12, fontWeight: "800" },
-  delete: { flexDirection: "row", alignItems: "center", gap: 5, alignSelf: "flex-start", paddingVertical: 5 },
+  details: { alignSelf: "flex-start", paddingVertical: 4 },\n  detailsText: { color: "#277765", fontSize: 10, fontWeight: "800" },\n  delete: { flexDirection: "row", alignItems: "center", gap: 5, alignSelf: "flex-start", paddingVertical: 5 },
   deleteText: { color: colors.danger, fontSize: 10, fontWeight: "800" },
 });
