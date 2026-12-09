@@ -5,6 +5,7 @@ import { ShieldCheck, MapPin, Heart, CalendarCheck } from "lucide-react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { colors } from "../src/theme/colors";
 import AccommodationCard from "../src/components/AccommodationCard";
+import Footer from "../src/components/Footer";
 import { getAccommodations } from "../src/services/accommodationService";
 
 const highlights = [
@@ -124,12 +125,7 @@ export default function WelcomeScreen() {
           )}
         </View>
 
-        <Text style={styles.footer}>© {new Date().getFullYear()} TripGuard</Text>
-        <View style={styles.footerLinks}>
-          <Pressable onPress={() => router.push("/about")}><Text style={styles.footerLink}>About</Text></Pressable>
-          <Pressable onPress={() => router.push("/contact")}><Text style={styles.footerLink}>Contact</Text></Pressable>
-          <Pressable onPress={() => router.push("/privacy")}><Text style={styles.footerLink}>Privacy</Text></Pressable>
-        </View>
+        <Footer />
       </ScrollView>
     </SafeAreaView>
   );
@@ -176,7 +172,4 @@ const styles = StyleSheet.create({
   staysMessage: { backgroundColor: colors.white, borderRadius: 14, padding: 17, alignItems: "center", gap: 9 },
   staysMessageText: { color: colors.text, fontSize: 12, textAlign: "center" },
   retryText: { color: "#277765", fontSize: 12, fontWeight: "800" },
-  footer: { color: "#A9C4BB", textAlign: "center", fontSize: 11, marginTop: 24 },
-  footerLinks: { flexDirection: "row", justifyContent: "center", gap: 20, marginTop: 12 },
-  footerLink: { color: "#C4DAD3", fontSize: 10, fontWeight: "700" },
 });
