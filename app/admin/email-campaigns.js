@@ -2,7 +2,7 @@ import { useState } from "react";
 import { View, Text, ScrollView, Pressable, TextInput, StyleSheet, Alert } from "react-native";
 import { router } from "expo-router";
 import { useMutation } from "@tanstack/react-query";
-import { Mail, Users } from "lucide-react-native";
+import { Mail } from "lucide-react-native";
 import { sendAdminEmail } from "../../src/services/dashboardService";
 import { colors } from "../../src/theme/colors";
 import PrimaryButton from "../../src/components/PrimaryButton";
