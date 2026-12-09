@@ -31,7 +31,7 @@ function AppNavigationLayout() {
               </Text>
             </View>
           ),
-          headerLeft: () => (
+          headerRight: () => (
             <Pressable
               onPress={() => setMenuVisible(true)}
               accessibilityRole="button"
@@ -42,7 +42,7 @@ function AppNavigationLayout() {
               <Menu size={23} color={colors.white} />
             </Pressable>
           ),
-          headerLeftContainerStyle: { paddingLeft: 8 },
+          headerRightContainerStyle: { paddingRight: 8 },
           headerShadowVisible: false,
           contentStyle: { backgroundColor: colors.background },
         }}
