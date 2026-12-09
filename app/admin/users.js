@@ -1,4 +1,5 @@
-import { useMemo, useState } from "react";\nimport { useSelector } from "react-redux";
+import { useMemo, useState } from "react";
+import { useSelector } from "react-redux";
 import { View, Text, ScrollView, Pressable, TextInput, StyleSheet, ActivityIndicator, Alert } from "react-native";
 import { router } from "expo-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -8,7 +9,8 @@ import { colors } from "../../src/theme/colors";
 import { formatDate } from "../../src/lib/formatters";
 
 export default function AdminUsersScreen() {
-  const client = useQueryClient();\n  const currentUser = useSelector((state) => state.auth.user);
+  const client = useQueryClient();
+  const currentUser = useSelector((state) => state.auth.user);
   const [search, setSearch] = useState("");
   const [role, setRole] = useState("all");
   const query = useQuery({ queryKey: ["admin-users"], queryFn: getAdminUsers });
@@ -30,6 +32,7 @@ export default function AdminUsersScreen() {
     { text: "Cancel", style: "cancel" },
     { text: user.isActive ? "Deactivate" : "Activate", style: user.isActive ? "destructive" : "default", onPress: () => mutation.mutate({ id: user._id, isActive: !user.isActive }) },
   ]);
+  };
 
   return (
     <View style={styles.screen}>
@@ -79,7 +82,9 @@ const styles = StyleSheet.create({
   meta: { flexDirection: "row", justifyContent: "space-between" },
   role: { color: colors.primary, fontSize: 10, fontWeight: "800", textTransform: "capitalize" },
   date: { color: colors.muted, fontSize: 9 },
-  viewDetails: { alignSelf: "flex-start", paddingVertical: 5 },\n  viewDetailsText: { color: "#277765", fontSize: 10, fontWeight: "800" },\n  toggle: { flexDirection: "row", alignItems: "center", gap: 6, alignSelf: "flex-start", paddingVertical: 7 },
+  viewDetails: { alignSelf: "flex-start", paddingVertical: 5 },
+  viewDetailsText: { color: "#277765", fontSize: 10, fontWeight: "800" },
+  toggle: { flexDirection: "row", alignItems: "center", gap: 6, alignSelf: "flex-start", paddingVertical: 7 },
   deactivate: { },
   activate: { },
   toggleText: { fontSize: 10, fontWeight: "800" },
