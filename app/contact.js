@@ -2,7 +2,7 @@ import { useState } from "react";
 import { View, Text, TextInput, ScrollView, Pressable, StyleSheet, Alert } from "react-native";
 import { router } from "expo-router";
 import { useMutation } from "@tanstack/react-query";
-import { Mail, MessageCircle, ShieldCheck } from "lucide-react-native";
+import { MessageCircle, ShieldCheck } from "lucide-react-native";
 import FormField from "../src/components/FormField";
 import PrimaryButton from "../src/components/PrimaryButton";
 import { sendContactMessage } from "../src/services/contactService";
