@@ -122,6 +122,8 @@ export default function LocationAutocomplete({
               data={filteredOptions}
               keyExtractor={(item) => String(item)}
               keyboardShouldPersistTaps="handled"
+              nestedScrollEnabled
+              showsVerticalScrollIndicator
               style={styles.optionsList}
               renderItem={({ item }) => {
                 const selected = item === value;
@@ -180,7 +182,9 @@ const styles = StyleSheet.create({
   backdrop: { ...StyleSheet.absoluteFillObject },
   modalPanel: {
     width: "100%",
+    width: "100%",
     maxWidth: 480,
+    height: "78%",
     maxHeight: "78%",
     backgroundColor: colors.white,
     borderRadius: 20,
@@ -216,7 +220,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.background,
   },
   searchInput: { flex: 1, minWidth: 0, color: colors.text, fontSize: 13, paddingVertical: 9 },
-  optionsList: { marginTop: 10, flexGrow: 0 },
+  optionsList: { flex: 1, minHeight: 0, marginTop: 10 },
   option: {
     minHeight: 43,
     flexDirection: "row",
