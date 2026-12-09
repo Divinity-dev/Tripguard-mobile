@@ -25,7 +25,7 @@ const authSlice = createSlice({
     },
     authFailure(state, action) {
       state.isLoading = false;
-      state.error = action.payload || "Authentication failed.";
+      state.error = action.payload ?? null;
     },
     setUser(state, action) {
       state.user = action.payload;
