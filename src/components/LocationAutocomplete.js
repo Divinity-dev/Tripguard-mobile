@@ -182,7 +182,6 @@ const styles = StyleSheet.create({
   backdrop: { ...StyleSheet.absoluteFillObject },
   modalPanel: {
     width: "100%",
-    width: "100%",
     maxWidth: 480,
     height: "78%",
     maxHeight: "78%",
