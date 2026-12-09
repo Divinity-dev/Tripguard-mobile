@@ -48,9 +48,6 @@ function AppNavigationLayout() {
         }}
       >
         <Stack.Screen name="index" options={{ title: "Home" }} />
-        <Stack.Screen name="login" options={{ headerShown: false }} />
-        <Stack.Screen name="register" options={{ headerShown: false }} />
-        <Stack.Screen name="forgot-password" options={{ headerShown: false }} />
       </Stack>
       <AppMenu visible={menuVisible} onClose={() => setMenuVisible(false)} />
     </AuthInitializer>
