@@ -12,7 +12,9 @@ export default function OwnerPropertiesScreen() {
   const availabilityMutation = useMutation({
     mutationFn: ({ id, isAvailable }) => updateOwnerProperty(id, { isAvailable }),
     onSuccess: () => { client.invalidateQueries({ queryKey: ["owner-properties"] }); client.invalidateQueries({ queryKey: ["owner-dashboard"] }); },
-    onError: (error) => Alert.alert("Unable to update availability", error.response?.data?.message || "Please try again."),\n  });\n  const mutation = useMutation({
+    onError: (error) => Alert.alert("Unable to update availability", error.response?.data?.message || "Please try again."),
+  });
+  const mutation = useMutation({
     mutationFn: deleteOwnerProperty,
     onSuccess: () => {
       client.invalidateQueries({ queryKey: ["owner-properties"] });
