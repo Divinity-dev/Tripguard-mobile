@@ -7,10 +7,14 @@ import * as Location from "expo-location";
 import { MapPin, Search, SlidersHorizontal, X } from "lucide-react-native";
 import AccommodationCard from "../src/components/AccommodationCard";
 import Footer from "../src/components/Footer";
+import LocationAutocomplete from "../src/components/LocationAutocomplete";
+import { getStatesData } from "nigeria-state-lga-data";
 import { getAccommodations, getSavedAccommodations, saveAccommodation, removeSavedAccommodation } from "../src/services/accommodationService";
 import { colors } from "../src/theme/colors";
 
 const types = ["", "hotel", "apartment", "short-let", "guest-house", "resort", "hostel", "villa", "other"];
+const nigeriaStatesData = getStatesData();
+const getLocationOptionValue = (item) => typeof item === "string" ? item : item?.name || "";
 
 const Field = ({ label, value, onChangeText, placeholder, keyboardType = "default" }) => (
   <View style={styles.field}>
@@ -48,6 +52,31 @@ export default function AccommodationsScreen() {
     search: "", state: "", city: "", lga: "", minPrice: "", maxPrice: "",
     guests: "", type: "", sort: "recommended", radius: "25", latitude: null, longitude: null,
   });
+
+  const selectedStateRecord = useMemo(
+    () => nigeriaStatesData.find((item) => item.name.toLowerCase() === state.toLowerCase()),
+    [state]
+  );
+  const stateOptions = useMemo(() => nigeriaStatesData.map((item) => item.name), []);
+  const cityOptions = useMemo(
+    () => (selectedStateRecord?.towns || []).map(getLocationOptionValue).filter(Boolean),
+    [selectedStateRecord]
+  );
+  const lgaOptions = useMemo(
+    () => (selectedStateRecord?.lgas || []).map(getLocationOptionValue).filter(Boolean),
+    [selectedStateRecord]
+  );
+
+  const handleStateChange = (value) => {
+    setState(value);
+    setCity("");
+    setLga("");
+  };
+
+  const handleCityChange = (value) => {
+    setCity(value);
+    setLga("");
+  };
 
   const params = useMemo(() => {
     const result = { page, limit: 12, sort: filters.sort };
@@ -170,9 +199,9 @@ export default function AccommodationsScreen() {
         {showFilters ? (
           <View style={styles.filterPanel}>
             <View style={styles.filterGrid}>
-              <Field label="State" value={state} onChangeText={setState} placeholder="e.g. Edo" />
-              <Field label="City" value={city} onChangeText={setCity} placeholder="e.g. Benin City" />
-              <Field label="LGA" value={lga} onChangeText={setLga} placeholder="Local government" />
+              <LocationAutocomplete label="State" value={state} options={stateOptions} onSelect={handleStateChange} placeholder="Choose a state" />
+              <LocationAutocomplete label="City" value={city} options={cityOptions} onSelect={handleCityChange} placeholder={state ? "Choose a city" : "Select a state first"} disabled={!state} />
+              <LocationAutocomplete label="LGA" value={lga} options={lgaOptions} onSelect={setLga} placeholder={state ? "Choose an LGA" : "Select a state first"} disabled={!state} />
               <Field label="Guests" value={guests} onChangeText={setGuests} placeholder="Any" keyboardType="number-pad" />
               <Field label="Minimum price (₦)" value={minPrice} onChangeText={setMinPrice} placeholder="No minimum" keyboardType="number-pad" />
               <Field label="Maximum price (₦)" value={maxPrice} onChangeText={setMaxPrice} placeholder="No maximum" keyboardType="number-pad" />
