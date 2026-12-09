@@ -1,9 +1,11 @@
 import { useEffect, useState } from "react";
-import { View, Text, ScrollView, StyleSheet, Pressable, Alert } from "react-native";
+import { View, Text, ScrollView, StyleSheet, Pressable, Alert, Image, ActivityIndicator } from "react-native";
+import * as ImagePicker from "expo-image-picker";
 import { router } from "expo-router";
 import { useDispatch } from "react-redux";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { getProfile, updateProfile, changePassword, deactivateAccount } from "../../src/services/userService";
+import { uploadPropertyImage } from "../../src/services/cloudinaryService";
 import { logoutUser } from "../../src/store/authActions";
 import FormField from "../../src/components/FormField";
 import PrimaryButton from "../../src/components/PrimaryButton";
@@ -15,6 +17,8 @@ export default function TravellerProfileScreen() {
   const query = useQuery({ queryKey: ["profile"], queryFn: getProfile });
   const [profile, setProfile] = useState({ firstName: "", lastName: "", phone: "" });
   const [passwords, setPasswords] = useState({ currentPassword: "", newPassword: "" });
+  const [profileImage, setProfileImage] = useState("");
+  const [imageUploading, setImageUploading] = useState(false);
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
 
@@ -27,7 +31,7 @@ export default function TravellerProfileScreen() {
   }, [query.data]);
 
   const profileMutation = useMutation({
-    mutationFn: () => updateProfile(profile),
+    mutationFn: () => updateProfile({ ...profile, profileImage }),
     onSuccess: (user) => {
       client.setQueryData(["profile"], user);
       setMessage("Profile updated successfully.");
@@ -45,6 +49,23 @@ export default function TravellerProfileScreen() {
     },
     onError: (requestError) => setError(requestError.response?.data?.message || "Unable to change password."),
   });
+
+  const chooseProfileImage = async () => {
+    const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
+    if (!permission.granted) { Alert.alert("Photo access needed", "Allow TripGuard to access a selected profile photo."); return; }
+    const result = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ["images"], allowsEditing: true, aspect: [1, 1], quality: 0.82 });
+    if (result.canceled) return;
+    setImageUploading(true);
+    try {
+      const url = await uploadPropertyImage(result.assets[0], "tripguard/profiles");
+      setProfileImage(url);
+      setMessage("Profile photo uploaded. Save your profile to apply it.");
+    } catch (uploadError) {
+      setError(uploadError.message || "Unable to upload profile photo.");
+    } finally {
+      setImageUploading(false);
+    }
+  };
 
   const handleDeactivate = () => Alert.alert("Deactivate your account?", "You will be signed out and will not be able to use TripGuard until your account is reactivated by support.", [
     { text: "Keep account", style: "cancel" },
@@ -98,6 +119,16 @@ const styles = StyleSheet.create({
   subtitle: { color: colors.muted, fontSize: 12, lineHeight: 18, marginTop: -6 },
   card: { backgroundColor: colors.white, borderRadius: 16, borderWidth: 1, borderColor: colors.border, padding: 16, gap: 14 },
   sectionTitle: { color: colors.text, fontSize: 15, fontWeight: "800" },
+  photoRow: { flexDirection: "row", alignItems: "center", gap: 12 },
+  profilePhoto: { width: 62, height: 62, borderRadius: 20 },
+  profilePhotoPlaceholder: { width: 62, height: 62, borderRadius: 20, backgroundColor: colors.mintSoft, alignItems: "center", justifyContent: "center" },
+  photoInitial: { color: colors.primary, fontSize: 24, fontWeight: "800" },
+  photoCopy: { flex: 1, gap: 4 },
+  photoTitle: { color: colors.text, fontSize: 12, fontWeight: "800" },
+  photoLink: { color: "#277765", fontSize: 10, fontWeight: "800", marginTop: 2 },
+  emailField: { gap: 5 },
+  emailLabel: { color: colors.text, fontSize: 11, fontWeight: "700" },
+  emailValue: { minHeight: 45, backgroundColor: colors.background, borderRadius: 10, paddingHorizontal: 12, paddingVertical: 14, color: colors.muted, fontSize: 12 },
   helper: { color: colors.muted, fontSize: 10, lineHeight: 16 },
   error: { color: colors.danger, fontSize: 12 },
   success: { color: "#277765", fontSize: 12 },
