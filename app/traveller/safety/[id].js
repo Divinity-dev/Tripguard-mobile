@@ -26,7 +26,7 @@ export default function TravellerSafetyScreen() {
   const status = getSafetyStatus(booking);
 
   const checkInMutation = useMutation({
-    mutationFn: () => checkInBooking(id, safetyEmail.trim().toLowerCase()),
+    mutationFn: () => checkInBooking(id, (safetyEmail.trim() || contact.email || "").toLowerCase()),
     onSuccess: (updated) => {
       queryClient.setQueryData(["booking", id], updated);
       queryClient.invalidateQueries({ queryKey: ["my-bookings"] });
@@ -61,7 +61,7 @@ export default function TravellerSafetyScreen() {
   const isBusy = checkInMutation.isPending || checkOutMutation.isPending;
 
   const handleCheckIn = () => {
-    if (!safetyEmail.trim()) {
+    if (!(safetyEmail.trim() || contact.email)) {
       setError("Enter the email address of your trusted safety contact.");
       return;
     }
