@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { View, Text, ScrollView, StyleSheet, Pressable, Alert, Image, ActivityIndicator } from "react-native";
+import { View, Text, ScrollView, StyleSheet, Pressable, Alert, Image } from "react-native";
 import * as ImagePicker from "expo-image-picker";
 import { router } from "expo-router";
 import { useDispatch } from "react-redux";
