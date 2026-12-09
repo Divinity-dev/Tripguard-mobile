@@ -1,4 +1,6 @@
-import { useEffect } from "react";\nimport { View, Text, StyleSheet, Pressable, ScrollView } from "react-native";\nimport { useSelector } from "react-redux";
+import { useEffect } from "react";
+import { View, Text, StyleSheet, Pressable, ScrollView } from "react-native";
+import { useSelector } from "react-redux";
 import { router } from "expo-router";
 import { ShieldCheck, MapPin, Heart, CalendarCheck } from "lucide-react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
