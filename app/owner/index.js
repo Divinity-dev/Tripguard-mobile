@@ -3,7 +3,7 @@ import { View, Text, ScrollView, Pressable, StyleSheet, ActivityIndicator } from
 import { router } from "expo-router";
 import { useSelector } from "react-redux";
 import { useQuery } from "@tanstack/react-query";
-import { Building2, CalendarDays, Banknote, Star, Bell, UserRound, PlusCircle, CreditCard, MessageSquare } from "lucide-react-native";
+import { Building2, CalendarDays, Banknote, Star, Bell, UserRound, PlusCircle, CreditCard } from "lucide-react-native";
 import { getOwnerDashboard } from "../../src/services/dashboardService";
 import { getNotifications } from "../../src/services/notificationService";
 import StatCard from "../../src/components/StatCard";
