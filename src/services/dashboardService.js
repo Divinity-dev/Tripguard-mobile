@@ -5,6 +5,11 @@ export const getOwnerDashboard = async () => {
   return response.data;
 };
 
+export const getOwnerProperty = async (id) => {
+  const response = await API.get(`/accommodations/owner/${id}`);
+  return response.data.accommodation;
+};
+
 export const getOwnerProperties = async () => {
   const response = await API.get("/accommodations/owner/my-accommodations");
   return response.data.accommodations || [];
