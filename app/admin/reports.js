@@ -49,7 +49,7 @@ export default function AdminReportsScreen() {
           <Text style={styles.sectionTitle}>Booking trend</Text>
           {(report.bookingTrend || []).map((item, index) => (
             <View key={item.date || item._id || index} style={styles.trendRow}>
-              <Text style={styles.trendDate}>{formatDate(item.date || item._id)}</Text>
+              <Text style={styles.trendDate}>{item.day || item.date || item._id}</Text>
               <View style={styles.barTrack}><View style={[styles.bar, { width: `${Math.min(100, (item.bookings || 0) / Math.max(1, ...report.bookingTrend.map((row) => row.bookings || 0)) * 100)}%` }]} /></View>
               <Text style={styles.trendValue}>{item.bookings || 0}</Text>
             </View>
@@ -62,7 +62,7 @@ export default function AdminReportsScreen() {
           {(report.accommodationPerformance || []).slice(0, 10).map((item) => (
             <View key={item._id} style={styles.performance}>
               <View style={styles.performanceCopy}><Text style={styles.property}>{item.name}</Text><Text style={styles.helper}>{[item.location?.city, item.location?.state].filter(Boolean).join(", ")}</Text></View>
-              <View style={styles.performanceNumbers}><Text style={styles.performanceValue}>{item.bookings} bookings</Text><Text style={styles.helper}>{formatNaira(item.revenue)}</Text></View>
+              <View style={styles.performanceNumbers}><Text style={styles.performanceValue}>{item.bookings} bookings</Text><Text style={styles.helper}>{formatNaira(item.revenue)} · {item.occupancy ?? 0}% occupancy</Text></View>
             </View>
           ))}
           {(report.accommodationPerformance || []).length === 0 ? <Text style={styles.helper}>No accommodation performance data.</Text> : null}
