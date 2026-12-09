@@ -29,8 +29,10 @@ export default function AdminDashboard() {
         <StatCard label="Travellers" value={stats.totalUsers || 0} icon={Users} />
         <StatCard label="Property owners" value={stats.totalOwners || 0} icon={UserRound} />
         <StatCard label="Accommodations" value={stats.totalAccommodations || 0} icon={Building2} />
-        <StatCard label="Paid bookings" value={stats.totalBookings || 0} icon={CalendarDays} />
+        <StatCard label="Bookings" value={stats.totalBookings || 0} icon={CalendarDays} />
         <StatCard label="Successful payments" value={stats.successfulPayments || 0} icon={CreditCard} />
+        <StatCard label="Pending listings" value={stats.pendingAccommodations || 0} icon={Building2} />
+        <StatCard label="Contact messages" value={stats.totalContactMessages || 0} icon={MessageSquare} />
         <StatCard label="Pending bookings" value={stats.pendingBookings || 0} icon={Bell} />
       </View>
 
