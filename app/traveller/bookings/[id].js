@@ -97,7 +97,7 @@ export default function TravellerBookingDetails() {
         </View>
       ) : null}
 
-      {canReview ? <PrimaryButton title="Write a review" onPress={() => router.push({ pathname: "/traveller/reviews/new", params: { accommodation: property._id, name: property.name } })} /> : null}
+      {canReview ? <PrimaryButton title="Write a review" onPress={() => router.push({ pathname: "/traveller/reviews/new", params: { accommodation: property._id, bookingId: id, name: property.name } })} /> : null}
       {error ? <Text style={styles.error}>{error}</Text> : null}
       {canCancel ? <Pressable style={styles.cancelButton} onPress={handleCancel} disabled={cancelMutation.isPending}><Text style={styles.cancelText}>{cancelMutation.isPending ? "Cancelling..." : "Cancel booking"}</Text></Pressable> : null}
     </ScrollView>
