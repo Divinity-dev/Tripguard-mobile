@@ -3,8 +3,9 @@ import { Heart, MapPin, Star, Users } from "lucide-react-native";
 import { colors } from "../theme/colors";
 import { formatNaira } from "../lib/formatters";
 
-export default function AccommodationCard({ accommodation, saved = false, onSave, onPress }) {
-  const image = accommodation.images?.[0] || accommodation.image;
+export default function AccommodationCard({ accommodation, saved = false, onSave, onPress, showSaveButton = true }) {
+  const firstImage = accommodation.images?.[0];
+  const image = (typeof firstImage === "string" ? firstImage : firstImage?.url) || accommodation.image;
   const location = [
     accommodation.location?.city,
     accommodation.location?.state,
@@ -20,18 +21,20 @@ export default function AccommodationCard({ accommodation, saved = false, onSave
             <Text style={styles.placeholderText}>TripGuard stay</Text>
           </View>
         )}
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={saved ? "Remove from saved stays" : "Save this stay"}
-          onPress={(event) => {
-            event.stopPropagation?.();
-            onSave?.();
-          }}
-          style={styles.heart}
-          hitSlop={8}
-        >
-          <Heart size={19} color={saved ? colors.danger : colors.primary} fill={saved ? colors.danger : "transparent"} />
-        </Pressable>
+        {showSaveButton ? (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={saved ? "Remove from saved stays" : "Save this stay"}
+            onPress={(event) => {
+              event.stopPropagation?.();
+              onSave?.();
+            }}
+            style={styles.heart}
+            hitSlop={8}
+          >
+            <Heart size={19} color={saved ? colors.danger : colors.primary} fill={saved ? colors.danger : "transparent"} />
+          </Pressable>
+        ) : null}
       </View>
       <View style={styles.details}>
         <View style={styles.titleRow}>
