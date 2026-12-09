@@ -6,7 +6,6 @@ import { useQuery } from "@tanstack/react-query";
 import { useSelector } from "react-redux";
 import * as WebBrowser from "expo-web-browser";
 import { CalendarDays, ShieldCheck } from "lucide-react-native";
-import FormField from "../../src/components/FormField";
 import PrimaryButton from "../../src/components/PrimaryButton";
 import { getAccommodationBySlug } from "../../src/services/accommodationService";
 import { checkAvailability, createBooking } from "../../src/services/bookingService";
