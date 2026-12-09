@@ -20,6 +20,12 @@
         {
           "locationWhenInUsePermission": "TripGuard uses your location to find nearby stays and support travel safety features."
         }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "TripGuard needs access to selected photos so property owners can add accommodation images."
+        }
       ]
     ],
     "experiments": {
