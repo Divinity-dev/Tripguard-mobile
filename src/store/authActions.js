@@ -20,7 +20,7 @@ export const loginUser = (credentials) => async (dispatch) => {
     const { accessToken, user } = response.data;
 
     await saveAccessToken(accessToken);
-    dispatch(authSuccess(user));
+    dispatch(authSuccess({ ...user, _id: user._id || user.id }));
 
     return response.data;
   } catch (error) {
