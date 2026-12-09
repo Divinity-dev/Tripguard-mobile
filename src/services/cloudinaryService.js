@@ -1,6 +1,6 @@
-export const uploadPropertyImage = async (asset, folder = "tripguard/accommodations") => {
+export const uploadPropertyImage = async (asset, folder = "tripguard/accommodations", uploadPresetOverride) => {
   const cloudName = process.env.EXPO_PUBLIC_CLOUDINARY_CLOUD_NAME;
-  const uploadPreset = process.env.EXPO_PUBLIC_CLOUDINARY_UPLOAD_PRESET;
+  const uploadPreset = uploadPresetOverride || process.env.EXPO_PUBLIC_CLOUDINARY_UPLOAD_PRESET;
 
   if (!cloudName || !uploadPreset) {
     throw new Error("Cloudinary upload is not configured. Add the public cloud name and unsigned upload preset to .env.");
