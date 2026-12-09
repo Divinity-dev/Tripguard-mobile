@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { View, Text, TextInput, StyleSheet, Pressable, FlatList, ActivityIndicator, Alert } from "react-native";
 import { router } from "expo-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -77,6 +77,17 @@ export default function AccommodationsScreen() {
     setCity(value);
     setLga("");
   };
+
+  // Apply location changes immediately instead of waiting for an Apply button.
+  useEffect(() => {
+    setPage(1);
+    setFilters((current) => ({
+      ...current,
+      state: state.trim(),
+      city: city.trim(),
+      lga: lga.trim(),
+    }));
+  }, [state, city, lga]);
 
   const params = useMemo(() => {
     const result = { page, limit: 12, sort: filters.sort };
@@ -174,6 +185,9 @@ export default function AccommodationsScreen() {
 
   return (
     <View style={styles.screen}>
+      <FlatList
+        ListHeaderComponent={
+          <>
       <View style={styles.top}>
         <Pressable onPress={() => router.replace("/")} style={styles.back}><Text style={styles.backText}>‹  TripGuard</Text></Pressable>
         <Text style={styles.title}>Find your next stay</Text>
@@ -196,12 +210,17 @@ export default function AccommodationsScreen() {
           <Pressable onPress={clearFilters}><Text style={styles.clearText}>Clear</Text></Pressable>
         </View>
         {locationMessage ? <Text style={styles.locationMessage}>{locationMessage}</Text> : null}
+        <View style={styles.locationFilters}>
+          <Text style={styles.locationHeading}>Search by location</Text>
+          <View style={styles.filterGrid}>
+            <LocationAutocomplete label="State" value={state} options={stateOptions} onSelect={handleStateChange} placeholder="Choose a state" />
+            <LocationAutocomplete label="City" value={city} options={cityOptions} onSelect={handleCityChange} placeholder={state ? "Choose a city" : "Select a state first"} disabled={!state} />
+            <LocationAutocomplete label="Local government (LGA)" value={lga} options={lgaOptions} onSelect={setLga} placeholder={state ? "Choose an LGA" : "Select a state first"} disabled={!state} />
+          </View>
+        </View>
         {showFilters ? (
           <View style={styles.filterPanel}>
             <View style={styles.filterGrid}>
-              <LocationAutocomplete label="State" value={state} options={stateOptions} onSelect={handleStateChange} placeholder="Choose a state" />
-              <LocationAutocomplete label="City" value={city} options={cityOptions} onSelect={handleCityChange} placeholder={state ? "Choose a city" : "Select a state first"} disabled={!state} />
-              <LocationAutocomplete label="LGA" value={lga} options={lgaOptions} onSelect={setLga} placeholder={state ? "Choose an LGA" : "Select a state first"} disabled={!state} />
               <Field label="Guests" value={guests} onChangeText={setGuests} placeholder="Any" keyboardType="number-pad" />
               <Field label="Minimum price (₦)" value={minPrice} onChangeText={setMinPrice} placeholder="No minimum" keyboardType="number-pad" />
               <Field label="Maximum price (₦)" value={maxPrice} onChangeText={setMaxPrice} placeholder="No maximum" keyboardType="number-pad" />
@@ -228,12 +247,13 @@ export default function AccommodationsScreen() {
         ) : null}
       </View>
 
-      <FlatList
+            <Text style={styles.resultsTitle}>{pagination?.total ?? results.length} stays found</Text>
+          </>
+        }
         data={results}
         keyExtractor={(item) => item._id || item.id}
         renderItem={renderItem}
         contentContainerStyle={styles.list}
-        ListHeaderComponent={<Text style={styles.resultsTitle}>{pagination?.total ?? results.length} stays found</Text>}
         ListEmptyComponent={
           accommodationsQuery.isLoading ? <ActivityIndicator size="large" color={colors.primary} style={styles.loading} /> :
           accommodationsQuery.isError ? <Text style={styles.empty}>Unable to load stays. Pull down or try again.</Text> :
@@ -276,6 +296,8 @@ const styles = StyleSheet.create({
   filterText: { color: colors.primary, fontSize: 12, fontWeight: "700" },
   clearText: { color: colors.muted, fontSize: 12, fontWeight: "700" },
   locationMessage: { color: "#277765", fontSize: 11, marginTop: 9 },
+  locationFilters: { marginTop: 16, gap: 9 },
+  locationHeading: { color: colors.text, fontSize: 13, fontWeight: "800" },
   filterPanel: { backgroundColor: colors.background, padding: 13, borderRadius: 15, marginTop: 13, gap: 12 },
   filterGrid: { flexDirection: "row", flexWrap: "wrap", gap: 10 },
   field: { flexGrow: 1, flexBasis: "46%", gap: 5 },
