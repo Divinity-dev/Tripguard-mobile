@@ -7,6 +7,7 @@ import { Heart, MapPin, Star, Users, BedDouble, Bath, ShieldCheck, Wifi, Car, Ut
 import { getAccommodationBySlug, getAccommodationReviews, getSavedAccommodations, saveAccommodation, removeSavedAccommodation } from "../../src/services/accommodationService";
 import { colors } from "../../src/theme/colors";
 import { formatNaira } from "../../src/lib/formatters";
+import Footer from "../../src/components/Footer";
 
 const amenityIcons = { wifi: Wifi, parking: Car, kitchen: Utensils };
 
@@ -123,6 +124,7 @@ export default function AccommodationDetailsScreen() {
             </View>
           )) : <Text style={styles.muted}>No reviews yet.</Text>}
         </View>
+        <Footer />
       </ScrollView>
       <View style={styles.bottomBar}>
         <View><Text style={styles.bottomPrice}>{formatNaira(accommodation.pricePerNight)}</Text><Text style={styles.bottomLabel}>per night</Text></View>

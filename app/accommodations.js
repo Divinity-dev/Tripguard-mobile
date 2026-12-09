@@ -6,6 +6,7 @@ import { useSelector } from "react-redux";
 import * as Location from "expo-location";
 import { MapPin, Search, SlidersHorizontal, X } from "lucide-react-native";
 import AccommodationCard from "../src/components/AccommodationCard";
+import Footer from "../src/components/Footer";
 import { getAccommodations, getSavedAccommodations, saveAccommodation, removeSavedAccommodation } from "../src/services/accommodationService";
 import { colors } from "../src/theme/colors";
 
@@ -212,13 +213,16 @@ export default function AccommodationsScreen() {
         refreshing={accommodationsQuery.isRefetching}
         onRefresh={accommodationsQuery.refetch}
         ListFooterComponent={
-          pagination?.totalPages > 1 ? (
-            <View style={styles.pagination}>
-              <Pressable disabled={page <= 1} onPress={() => setPage((current) => current - 1)} style={styles.pageButton}><Text style={styles.pageText}>Previous</Text></Pressable>
-              <Text style={styles.pageLabel}>Page {page} of {pagination.totalPages}</Text>
-              <Pressable disabled={!pagination.hasNextPage} onPress={() => setPage((current) => current + 1)} style={styles.pageButton}><Text style={styles.pageText}>Next</Text></Pressable>
-            </View>
-          ) : null
+          <View>
+            {pagination?.totalPages > 1 ? (
+              <View style={styles.pagination}>
+                <Pressable disabled={page <= 1} onPress={() => setPage((current) => current - 1)} style={styles.pageButton}><Text style={styles.pageText}>Previous</Text></Pressable>
+                <Text style={styles.pageLabel}>Page {page} of {pagination.totalPages}</Text>
+                <Pressable disabled={!pagination.hasNextPage} onPress={() => setPage((current) => current + 1)} style={styles.pageButton}><Text style={styles.pageText}>Next</Text></Pressable>
+              </View>
+            ) : null}
+            <View style={styles.footerBleed}><Footer /></View>
+          </View>
         }
       />
     </View>
@@ -227,6 +231,7 @@ export default function AccommodationsScreen() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
+  footerBleed: { marginHorizontal: -16 },
   top: { backgroundColor: colors.white, paddingHorizontal: 18, paddingTop: 14, paddingBottom: 14, borderBottomWidth: 1, borderBottomColor: colors.border },
   back: { alignSelf: "flex-start", paddingVertical: 4 },
   backText: { color: colors.primary, fontSize: 13, fontWeight: "800" },
