@@ -4,7 +4,7 @@ import { router } from "expo-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useSelector } from "react-redux";
 import * as Location from "expo-location";
-import { Filter, MapPin, Search, SlidersHorizontal, X } from "lucide-react-native";
+import { MapPin, Search, SlidersHorizontal, X } from "lucide-react-native";
 import AccommodationCard from "../src/components/AccommodationCard";
 import { getAccommodations, getSavedAccommodations, saveAccommodation, removeSavedAccommodation } from "../src/services/accommodationService";
 import { colors } from "../src/theme/colors";
