@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState } from "react";\nimport { useSelector } from "react-redux";
 import { View, Text, ScrollView, Pressable, TextInput, StyleSheet, ActivityIndicator, Alert } from "react-native";
 import { router } from "expo-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -8,7 +8,7 @@ import { colors } from "../../src/theme/colors";
 import { formatDate } from "../../src/lib/formatters";
 
 export default function AdminUsersScreen() {
-  const client = useQueryClient();
+  const client = useQueryClient();\n  const currentUser = useSelector((state) => state.auth.user);
   const [search, setSearch] = useState("");
   const [role, setRole] = useState("all");
   const query = useQuery({ queryKey: ["admin-users"], queryFn: getAdminUsers });
@@ -24,7 +24,9 @@ export default function AdminUsersScreen() {
     return roleMatch && name.includes(search.toLowerCase().trim());
   }), [query.data, role, search]);
 
-  const toggle = (user) => Alert.alert(user.isActive ? "Deactivate account?" : "Activate account?", `${user.firstName} ${user.lastName}`, [
+  const toggle = (user) => {
+    if (user._id === currentUser?._id) { Alert.alert("Action not allowed", "You cannot deactivate your own administrator account."); return; }
+    Alert.alert(user.isActive ? "Deactivate account?" : "Activate account?", `${user.firstName} ${user.lastName}`, [
     { text: "Cancel", style: "cancel" },
     { text: user.isActive ? "Deactivate" : "Activate", style: user.isActive ? "destructive" : "default", onPress: () => mutation.mutate({ id: user._id, isActive: !user.isActive }) },
   ]);
@@ -41,7 +43,8 @@ export default function AdminUsersScreen() {
           <View key={user._id} style={styles.card}>
             <View style={styles.cardTop}><View style={styles.avatar}><UserRound size={18} color={colors.primary} /></View><View style={styles.copy}><Text style={styles.name}>{user.firstName} {user.lastName}</Text><Text style={styles.email}>{user.email}</Text></View><Text style={[styles.status, user.isActive ? styles.active : styles.inactive]}>{user.isActive ? "Active" : "Inactive"}</Text></View>
             <View style={styles.meta}><Text style={styles.role}>{user.role}</Text><Text style={styles.date}>Joined {formatDate(user.createdAt)}</Text></View>
-            <Pressable style={[styles.toggle, user.isActive ? styles.deactivate : styles.activate]} onPress={() => toggle(user)} disabled={mutation.isPending || user.role === "admin" && !user.isActive}><>{user.isActive ? <ShieldOff size={14} color={colors.danger} /> : <ShieldCheck size={14} color={colors.primary} />}<Text style={[styles.toggleText, user.isActive ? styles.deactivateText : styles.activateText]}>{user.isActive ? "Deactivate account" : "Activate account"}</Text></></Pressable>
+            <Pressable style={styles.viewDetails} onPress={() => router.push({ pathname: "/admin/users/[id]", params: { id: user._id } })}><Text style={styles.viewDetailsText}>View details</Text></Pressable>
+            <Pressable style={[styles.toggle, user.isActive ? styles.deactivate : styles.activate]} onPress={() => toggle(user)} disabled={mutation.isPending || user._id === currentUser?._id}><>{user.isActive ? <ShieldOff size={14} color={colors.danger} /> : <ShieldCheck size={14} color={colors.primary} />}<Text style={[styles.toggleText, user.isActive ? styles.deactivateText : styles.activateText]}>{user.isActive ? "Deactivate account" : "Activate account"}</Text></></Pressable>
           </View>
         ))}
       </ScrollView>
@@ -76,7 +79,7 @@ const styles = StyleSheet.create({
   meta: { flexDirection: "row", justifyContent: "space-between" },
   role: { color: colors.primary, fontSize: 10, fontWeight: "800", textTransform: "capitalize" },
   date: { color: colors.muted, fontSize: 9 },
-  toggle: { flexDirection: "row", alignItems: "center", gap: 6, alignSelf: "flex-start", paddingVertical: 7 },
+  viewDetails: { alignSelf: "flex-start", paddingVertical: 5 },\n  viewDetailsText: { color: "#277765", fontSize: 10, fontWeight: "800" },\n  toggle: { flexDirection: "row", alignItems: "center", gap: 6, alignSelf: "flex-start", paddingVertical: 7 },
   deactivate: { },
   activate: { },
   toggleText: { fontSize: 10, fontWeight: "800" },
