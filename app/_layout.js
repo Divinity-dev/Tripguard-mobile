@@ -3,6 +3,7 @@ import { StatusBar } from "expo-status-bar";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import AppProviders from "../src/providers/AppProviders";
 import AuthInitializer from "../src/providers/AuthInitializer";
+import RoleRouteGuard from "../src/providers/RoleRouteGuard";
 import { colors } from "../src/theme/colors";
 
 export default function RootLayout() {
