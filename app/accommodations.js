@@ -221,7 +221,7 @@ export default function AccommodationsScreen() {
                 <Pressable disabled={!pagination.hasNextPage} onPress={() => setPage((current) => current + 1)} style={styles.pageButton}><Text style={styles.pageText}>Next</Text></Pressable>
               </View>
             ) : null}
-            <Footer />
+            <View style={styles.footerBleed}><Footer /></View>
           </View>
         }
       />
@@ -231,6 +231,7 @@ export default function AccommodationsScreen() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
+  footerBleed: { marginHorizontal: -16 },
   top: { backgroundColor: colors.white, paddingHorizontal: 18, paddingTop: 14, paddingBottom: 14, borderBottomWidth: 1, borderBottomColor: colors.border },
   back: { alignSelf: "flex-start", paddingVertical: 4 },
   backText: { color: colors.primary, fontSize: 13, fontWeight: "800" },
