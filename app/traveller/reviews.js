@@ -31,7 +31,7 @@ export default function TravellerReviewsScreen() {
             <Text style={styles.name}>{review.accommodation?.name || "Accommodation"}</Text>
             <View style={styles.rating}><Star size={14} color="#D49A20" fill="#D49A20" /><Text style={styles.ratingText}>{review.rating}/5</Text><Text style={styles.date}>{formatDate(review.createdAt)}</Text></View>
             <Text style={styles.comment}>{review.comment}</Text>
-            <Pressable style={styles.delete} onPress={() => confirmDelete(review._id)}><Trash2 size={14} color={colors.danger} /><Text style={styles.deleteText}>Delete review</Text></Pressable>
+            <View style={styles.actions}><Pressable onPress={() => router.push({ pathname: "/traveller/reviews/[id]", params: { id: review._id } })}><Text style={styles.editText}>Edit review</Text></Pressable><Pressable style={styles.delete} onPress={() => confirmDelete(review._id)}><Trash2 size={14} color={colors.danger} /><Text style={styles.deleteText}>Delete review</Text></Pressable></View>
           </View>
         ))}
       </ScrollView>
@@ -54,6 +54,8 @@ const styles = StyleSheet.create({
   ratingText: { color: colors.text, fontSize: 11, fontWeight: "700" },
   date: { color: colors.muted, fontSize: 10, marginLeft: "auto" },
   comment: { color: colors.muted, fontSize: 12, lineHeight: 18 },
+  actions: { flexDirection: "row", alignItems: "center", gap: 16, paddingTop: 4 },
+  editText: { color: "#277765", fontSize: 10, fontWeight: "800" },
   delete: { flexDirection: "row", alignItems: "center", gap: 5, alignSelf: "flex-start", paddingTop: 4 },
   deleteText: { color: colors.danger, fontSize: 10, fontWeight: "700" },
 });
