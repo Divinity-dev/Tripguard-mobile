@@ -95,5 +95,6 @@ const styles = StyleSheet.create({
   cancelText: { color: colors.danger, fontSize: 10, fontWeight: "800" },
   complete: { backgroundColor: colors.mintSoft, borderRadius: 9, paddingHorizontal: 11, paddingVertical: 8 },
   completeText: { color: colors.primary, fontSize: 10, fontWeight: "800" },
-  detailsText: { color: "#277765", fontSize: 10, fontWeight: "800" },\n  helper: { color: colors.muted, fontSize: 9, lineHeight: 14 },
+  detailsText: { color: "#277765", fontSize: 10, fontWeight: "800" },
+  helper: { color: colors.muted, fontSize: 9, lineHeight: 14 },
 });
