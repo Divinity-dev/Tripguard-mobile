@@ -47,7 +47,7 @@ The Cloudinary preset must be an **unsigned upload preset** restricted to the re
 
 The app intentionally mirrors the current backend contract. For example, it does not claim to provide SOS dispatch, continuous background tracking, or identity-document/KYC approval because those services are not currently exposed by the backend API.
 
-## Native builds\n\nThe repository includes EAS profiles for internal development builds, preview builds and production builds. After linking the project to your Expo account, you can create an Android preview build with:\n\n```bash\neas build --profile preview --platform android\n```\n\nFor iOS, use `--platform ios` from a supported build environment. EAS project linking, signing credentials, app-store metadata and production testing still need to be completed.\n\n## Project conventions
+## Native builds\n\nThe repository includes EAS profiles for internal development builds, preview builds and production builds. After linking the project to your Expo account, you can create an Android preview build with:\n\n```bash\nnpx eas-cli build --profile preview --platform android\n```\n\nFor iOS, use `--platform ios` from a supported build environment. EAS project linking, signing credentials, app-store metadata and production testing still need to be completed.\n\n## Project conventions
 
 - JavaScript and ES modules; no TypeScript.
 - Axios is the single API client.
