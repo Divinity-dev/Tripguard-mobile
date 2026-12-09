@@ -1,7 +1,7 @@
 import { View, Text, ScrollView, Pressable, StyleSheet, ActivityIndicator, Alert } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { CalendarDays, ShieldCheck } from "lucide-react-native";
+import { ShieldCheck } from "lucide-react-native";
 import { getBookingById } from "../../../src/services/bookingService";
 import { updateAdminBookingStatus } from "../../../src/services/dashboardService";
 import { colors } from "../../../src/theme/colors";
