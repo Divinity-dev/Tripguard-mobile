@@ -64,7 +64,8 @@ export default function TravellerBookingDetails() {
         <View style={styles.card}>
           <Text style={styles.sectionTitle}>Payment</Text>
           <Text style={styles.helper}>Your booking is not confirmed until payment has been verified.</Text>
-          <Pressable style={styles.action} onPress={handlePayment} disabled={paymentLoading}><CreditCard size={18} color={colors.primary} /><Text style={styles.actionText}>{paymentLoading ? "Opening checkout..." : "Continue to payment"}</Text></Pressable>\n          {paymentMessage ? <Text style={styles.helper}>{paymentMessage}</Text> : null}
+          <Pressable style={styles.action} onPress={handlePayment} disabled={paymentLoading}><CreditCard size={18} color={colors.primary} /><Text style={styles.actionText}>{paymentLoading ? "Opening checkout..." : "Continue to payment"}</Text></Pressable>
+          {paymentMessage ? <Text style={styles.helper}>{paymentMessage}</Text> : null}
         </View>
       ) : null}
 
